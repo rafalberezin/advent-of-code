@@ -9,4 +9,4 @@ The solver accepts the input throught **stdin**.
 Example: `./aoc.sh 2 < examples/day2.txt` - run day 2 solution (both parts)
 with input file `examples/day2.txt`.
 
-(I have no idea what I'm doing, I'll clean this up later)
+(I have no idea what I'm doing, expect absolute mess, and maybe a cleanup later)

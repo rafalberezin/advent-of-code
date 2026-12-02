@@ -1,3 +1,4 @@
+import gleam/bit_array
 import gleam/int
 import gleam/list
 import gleam/result
@@ -15,4 +16,11 @@ pub fn ints(lines: List(String)) -> Result(List(Int), String) {
   list.try_map(lines, fn(line) {
     int.parse(line) |> result.replace_error("bad int: " <> line)
   })
+}
+
+pub fn chars(lines: List(String)) -> Result(BitArray, String) {
+  lines
+  |> list.first
+  |> result.replace_error("empty string")
+  |> result.map(bit_array.from_string)
 }
