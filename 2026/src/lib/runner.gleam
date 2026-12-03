@@ -1,5 +1,7 @@
 import day/day_01
 import day/day_02
+import gleam/int
+import gleam/string
 
 @external(erlang, "erlang", "monotonic_time")
 fn monotonic_time(unit: Unit) -> Int
@@ -12,18 +14,36 @@ pub fn run(
   day: Int,
   part: Int,
   lines: List(String),
-) -> #(Result(String, String), Int) {
+) -> #(Result(String, String), String) {
   case day, part {
     1, 1 -> time(day_01.part1, lines)
     1, 2 -> time(day_01.part2, lines)
     2, 1 -> time(day_02.part1, lines)
     2, 2 -> time(day_02.part2, lines)
-    _, _ -> #(Error("not implemented"), 0)
+    _, _ -> #(Error("not implemented"), "0s")
   }
 }
 
-fn time(f: fn(List(String)) -> a, lines: List(String)) -> #(a, Int) {
+fn time(f: fn(List(String)) -> a, lines: List(String)) -> #(a, String) {
   let start = monotonic_time(Microsecond)
   let result = f(lines)
-  #(result, monotonic_time(Microsecond) - start)
+  #(result, monotonic_time(Microsecond) - start |> format_time)
+}
+
+fn format_time(time: Int) -> String {
+  case time {
+    t if t < 1000 -> int.to_string(t) <> "μs"
+    t if t < 1_000_000 -> fixed(t, 1000) <> "ms"
+    t -> fixed(t, 1_000_000) <> "s"
+  }
+}
+
+fn fixed(n: Int, scale: Int) -> String {
+  let whole = n / scale
+  let fract = { n % scale } / { scale / 1000 }
+
+  int.to_string(whole)
+  <> "."
+  <> int.to_string(fract)
+  |> string.pad_start(3, "0")
 }

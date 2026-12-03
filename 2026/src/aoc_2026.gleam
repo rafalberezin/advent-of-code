@@ -28,30 +28,21 @@ fn run() {
         let #(res, time) = runner.run(day, part, lines)
         io.println(string.repeat("-", 20))
 
-        case res {
-          Ok(answer) ->
-            io.println(
-              "Day "
-              <> int.to_string(day)
-              <> " Part "
-              <> int.to_string(part)
-              <> "\nAnswer: "
-              <> answer
-              <> "\nTime:   "
-              <> int.to_string(time),
-            )
-          Error(err) ->
-            io.println_error(
-              "Day "
-              <> int.to_string(day)
-              <> " Part "
-              <> int.to_string(part)
-              <> "\nError: "
-              <> err
-              <> "\nTime:   "
-              <> int.to_string(time),
-            )
+        let res_line = case res {
+          Ok(answer) -> "Answer: " <> answer
+          Error(err) -> "Error: " <> err
         }
+
+        io.println(
+          "Day "
+          <> int.to_string(day)
+          <> " Part "
+          <> int.to_string(part)
+          <> "\n"
+          <> res_line
+          <> "\nTime:   "
+          <> time,
+        )
       })
     }
   }
