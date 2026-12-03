@@ -4,7 +4,7 @@ import gleam/list
 import gleam/order
 import gleam/pair
 import gleam/result
-import input
+import lib/input
 
 pub fn part1(lines: List(String)) -> Result(String, String) {
   use ints <- result.try(input.ints(lines))
