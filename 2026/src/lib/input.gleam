@@ -24,3 +24,7 @@ pub fn chars(lines: List(String)) -> Result(BitArray, String) {
   |> result.replace_error("empty string")
   |> result.map(bit_array.from_string)
 }
+
+pub fn char_grid(lines: List(String)) -> List(BitArray) {
+  list.map(lines, bit_array.from_string)
+}

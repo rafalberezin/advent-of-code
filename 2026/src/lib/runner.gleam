@@ -2,6 +2,7 @@ import gleam/int
 import gleam/string
 import solve/day_01
 import solve/day_02
+import solve/day_03
 
 @external(erlang, "erlang", "monotonic_time")
 fn monotonic_time(unit: Unit) -> Int
@@ -20,6 +21,8 @@ pub fn run(
     1, 2 -> time(day_01.part2, lines)
     2, 1 -> time(day_02.part1, lines)
     2, 2 -> time(day_02.part2, lines)
+    3, 1 -> time(day_03.part1, lines)
+    3, 2 -> time(day_03.part2, lines)
     _, _ -> #(Error("not implemented"), "0s")
   }
 }
