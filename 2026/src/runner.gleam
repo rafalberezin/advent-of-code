@@ -1,5 +1,5 @@
-import day/day_01
-import day/day_02
+import solve/day_01
+import solve/day_02
 
 @external(erlang, "erlang", "monotonic_time")
 fn monotonic_time(unit: Unit) -> Int
