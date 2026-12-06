@@ -1,8 +1,9 @@
+import gleam/bool
 import gleam/int
 import gleam/list
+import gleam/pair
 import gleam/set.{type Set}
 import lib/input
-import lib/range
 
 type Point =
   #(Int, Int)
@@ -14,30 +15,23 @@ type TreeGrid =
 const tree_byte = 35
 
 pub fn part1(lines: List(String)) -> Result(String, String) {
-  let #(grid, size) = parse_input(lines)
+  let #(grid, _) = parse_input(lines)
+  let is_tree = set.contains(grid, _)
 
-  // slow :(
-  range.ascending(0, size.0 - 1)
-  |> list.combination_pairs()
-  |> list.map(fn(rows) {
-    let row_dist = rows.1 - rows.0
+  let total = {
+    // bottom right
+    use count, #(row, col) <- set.fold(grid, 0)
 
-    range.ascending(0, size.1 - 1)
-    |> list.combination_pairs()
-    |> list.filter(fn(cols) { row_dist == cols.1 - cols.0 })
-    |> list.count(fn(cols) {
-      [
-        #(rows.0, cols.0),
-        #(rows.0, cols.1),
-        #(rows.1, cols.0),
-        #(rows.1, cols.1),
-      ]
-      |> list.all(fn(point) { set.contains(grid, point) })
-    })
-  })
-  |> int.sum()
-  |> int.to_string()
-  |> Ok
+    let max = int.min(row, col) + 1
+    use count, size <- int.range(1, max, count)
+
+    use <- bool.guard(!is_tree(#(row - size, col)), count)
+    use <- bool.guard(!is_tree(#(row, col - size)), count)
+    use <- bool.guard(!is_tree(#(row - size, col - size)), count)
+    count + 1
+  }
+
+  total |> int.to_string() |> Ok
 }
 
 pub fn part2(lines: List(String)) -> Result(String, String) {
