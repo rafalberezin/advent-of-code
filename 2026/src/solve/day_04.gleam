@@ -1,4 +1,3 @@
-import gleam/bool
 import gleam/int
 import gleam/list
 import gleam/result
@@ -13,6 +12,10 @@ pub fn part1(lines: List(String)) -> Result(String, String) {
   |> int.sum()
   |> int.to_string()
   |> Ok
+}
+
+pub fn part2(lines: List(String)) -> Result(String, String) {
+  lines |> string.concat() |> minimize() |> int.to_string() |> Ok
 }
 
 fn minimize(line: String) -> Int {
@@ -30,16 +33,8 @@ fn minimize(line: String) -> Int {
 }
 
 fn match_group(group: List(String)) -> Bool {
-  group
-  |> list.fold_until(wildcard, fn(acc, element) {
-    use <- bool.guard(element == wildcard, list.Continue(acc))
-    use <- bool.guard(element == acc, list.Continue(acc))
-    use <- bool.guard(acc == wildcard, list.Continue(element))
-    list.Stop("")
-  })
-  != ""
-}
-
-pub fn part2(lines: List(String)) -> Result(String, String) {
-  lines |> string.concat() |> minimize() |> int.to_string() |> Ok
+  case group |> list.filter(fn(c) { c != wildcard }) {
+    [] -> True
+    [first, ..rest] -> list.all(rest, fn(c) { c == first })
+  }
 }
