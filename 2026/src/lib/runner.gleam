@@ -6,6 +6,7 @@ import solve/day_03
 import solve/day_04
 import solve/day_05
 import solve/day_06
+import solve/day_08
 
 @external(erlang, "erlang", "monotonic_time")
 fn monotonic_time(unit: Unit) -> Int
@@ -32,6 +33,8 @@ pub fn run(
     5, 2 -> time(day_05.part2, lines)
     6, 1 -> time(day_06.part1, lines)
     6, 2 -> time(day_06.part2, lines)
+    8, 1 -> time(day_08.part1, lines)
+    8, 2 -> time(day_08.part2, lines)
     _, _ -> #(Error("not implemented"), "0s")
   }
 }
